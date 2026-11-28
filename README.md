@@ -1,32 +1,34 @@
-# Awesome GCP AI Engineering — Gemini, ADK, Vertex AI & Cloud Run
+# Awesome GCP AI Engineering
 
 [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](LICENSE)
 
-Open-source repositories for building, deploying and running AI agents and LLM apps on Google Cloud: Agent Development Kit, A2A, Gemini and Vertex AI, MCP servers, Cloud Run, GKE, Terraform and data pipelines.
+Open-source repositories for building, deploying and running AI agents and LLM apps on Google Cloud: Agent Development Kit (ADK), A2A, Gemini and Vertex AI, MCP servers, Cloud Run, GKE, Terraform and data pipelines.
 
 Google publishes a lot of sample code, and it's spread across several GitHub organisations. This list pulls the useful repositories into one place and says when each is the right pick. Every entry is a public repository. Licences come from GitHub, and "see repository" means GitHub couldn't classify the licence file, so read it before you adopt the project. Also check each repo's last update before you depend on it; Google repositories get renamed, merged and archived often.
 
 ## Contents
 
-- [Start here](#start-here)
+- [Which Google Cloud tool do I need?](#which-google-cloud-tool-do-i-need)
 - [A note on product names](#a-note-on-product-names)
-- [Agents on Google Cloud](#agents-on-google-cloud)
+- [AI agents on Google Cloud: ADK and A2A](#ai-agents-on-google-cloud-adk-and-a2a)
 - [Gemini and Vertex AI](#gemini-and-vertex-ai)
 - [MCP and tools](#mcp-and-tools)
 - [Cloud Run and GKE for AI](#cloud-run-and-gke-for-ai)
 - [Infrastructure as code](#infrastructure-as-code)
 - [Data and ML](#data-and-ml)
 - [Observability and security](#observability-and-security)
+- [FAQ](#faq)
 - [Contributing](#contributing)
 - [Related lists](#related-lists)
+- [Related repositories](#related-repositories)
 
-## Start here
+## Which Google Cloud tool do I need?
 
 | You want to | Look at |
 |---|---|
-| Write an agent in Python, TypeScript, Go or Java | [Agent Development Kit](#agents-on-google-cloud), starting with [adk-python](https://github.com/google/adk-python). |
+| Write an agent in Python, TypeScript, Go or Java | [Agent Development Kit](#ai-agents-on-google-cloud-adk-and-a2a), starting with [adk-python](https://github.com/google/adk-python). |
 | Copy a working agent and change it | [ADK recipes](https://github.com/google/adk-recipes). |
 | Scaffold and deploy an agent with a CLI | [Agents CLI](https://github.com/google/agents-cli). |
 | Make agents from different teams talk to each other | The [A2A protocol](https://github.com/a2aproject/A2A) and its [Python SDK](https://github.com/a2aproject/a2a-python). |
@@ -51,7 +53,7 @@ Google has renamed several AI products recently, so older tutorials and newer re
 
 The old Agent Starter Pack repository is archived. Its README says it was replaced by Agents CLI.
 
-## Agents on Google Cloud
+## AI agents on Google Cloud: ADK and A2A
 
 - [ADK for Python](https://github.com/google/adk-python) — Google's code-first framework for building, evaluating and deploying agents, and the one with the most activity. Apache-2.0.
 - [ADK for Java](https://github.com/google/adk-java) — The same toolkit if your backend is on the JVM. Apache-2.0.
@@ -107,6 +109,20 @@ The old Agent Starter Pack repository is archived. Its README says it was replac
 - [OpenTelemetry exporters for Python](https://github.com/GoogleCloudPlatform/opentelemetry-operations-python) — Send traces and metrics from a Python service to Google Cloud Trace and Monitoring. Apache-2.0.
 - [OpenTelemetry exporters for JavaScript](https://github.com/GoogleCloudPlatform/opentelemetry-operations-js) — The same exporters for Node.js. Apache-2.0.
 
+## FAQ
+
+### What is Google's Agent Development Kit (ADK)?
+
+Google's code-first framework for building, evaluating and deploying agents. There are versions for [Python](https://github.com/google/adk-python), [Java](https://github.com/google/adk-java), [Go](https://github.com/google/adk-go) and [TypeScript](https://github.com/google/adk-js), and [ADK recipes](https://github.com/google/adk-recipes) has small runnable agents to fork.
+
+### How do I deploy an ADK agent on Google Cloud?
+
+[Agents CLI](https://github.com/google/agents-cli) is a command line and set of skills for creating, evaluating and deploying agents on Google Cloud. If you would rather ship the agent as a plain container, the [Cloud Run samples](https://github.com/GoogleCloudPlatform/cloud-run-samples) are a baseline for a containerised API.
+
+### Why do Google's AI product names differ between tutorials and repositories?
+
+Google has renamed several AI products recently, so older tutorials and newer repositories use different words for the same thing. [A note on product names](#a-note-on-product-names) lists the name each README uses today and the older name you may still see.
+
 ## Contributing
 
 Suggestions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it's short. One project per pull request, a public repository, and one honest sentence about when to pick it. Security tooling is the thinnest section, so entries there are especially wanted.
@@ -114,5 +130,15 @@ Suggestions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it's sho
 ## Related lists
 
 - [Awesome](https://github.com/sindresorhus/awesome) — the index of awesome lists this one follows.
+
+## Related repositories
+
 - [AI Engineering Toolkit](https://github.com/arslanramay/ai-engineering-toolkit) — the wider list of tools for agents, MCP, RAG, local models and evaluation.
-- [Awesome AWS AI Engineering](https://github.com/arslanramay/awesome-aws-ai-engineering) — the same kind of list for AWS.
+- [Awesome AWS AI Engineering](https://github.com/arslanramay/awesome-aws-ai-engineering) — the same kind of list for AWS: Bedrock, AgentCore, Strands, SageMaker and CDK.
+- [Awesome TypeScript AI Agents](https://github.com/arslanramay/awesome-typescript-ai-agents) — the same kind of list for agents built in TypeScript and Node.js.
+- [Claude Code Engineering Playbook](https://github.com/arslanramay/claude-code-engineering-playbook) — global CLAUDE.md rules, hooks and skills for Claude Code, each with the reason behind it.
+- [Production AI Backend](https://github.com/arslanramay/production-ai-backend) — a tested FastAPI reference service for putting an LLM behind an API: API keys, rate limits, idempotency, retries, streaming and evals.
+- [AI Agent Frameworks Compared](https://github.com/arslanramay/ai-agent-frameworks-compared) — one research-assistant agent built eight ways, with measured results and a decision guide.
+- [RAG Pipeline Cookbook](https://github.com/arslanramay/rag-pipeline-cookbook) — a RAG pipeline built from scratch in plain Python, from chunking to retrieval evals.
+- [MCP Server Cookbook](https://github.com/arslanramay/mcp-server-cookbook) — runnable lessons for building, securing, testing and deploying MCP servers in Python and TypeScript.
+- [LLM Evals and Guardrails Guide](https://github.com/arslanramay/llm-evals-and-guardrails-guide) — tested Python code for evals on LLM apps, RAG and agents, and guardrails against prompt injection.
